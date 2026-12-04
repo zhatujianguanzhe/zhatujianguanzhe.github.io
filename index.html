@@ -212,6 +212,8 @@
       letter-spacing: 0.02em;
       vertical-align: middle;
     }
+
+    /* 原有 5 种 */
     .badge-blue {
       background: rgba(0, 120, 215, 0.22);
       color: #4CC2FF;
@@ -222,7 +224,7 @@
       color: #4ADE80;
       border: 1px solid rgba(6, 176, 37, 0.35);
     }
-      .badge-purple {
+    .badge-purple {
       background: rgba(255, 64, 190, 0.16);
       color: #FF5CCF;
       border: 1px solid rgba(255, 64, 190, 0.8);
@@ -237,7 +239,8 @@
       color: var(--secondary);
       border: 1px solid var(--bd);
     }
-/* 新增配色方案配置 */
+
+    /* 原扩展配色（全部保留） */
     .badge-orange {
       background: rgba(255, 140, 0, 0.15);
       color: #FFA500;
@@ -308,6 +311,34 @@
       color: #9CA3AF;
       border: 1px solid rgba(156, 163, 175, 0.35);
     }
+
+    /* 新增较纯色徽章（命名统一为 badge-xxx） */
+    .badge-pure-red {
+      background: rgba(236, 28, 36, 0.16);
+      color: #ec1c24;
+      border: 1px solid rgba(236, 28, 36, 0.4);
+    }
+    .badge-pure-orange-red {
+      background: rgba(255, 127, 39, 0.16);
+      color: #ff7f27;
+      border: 1px solid rgba(255, 127, 39, 0.4);
+    }
+    .badge-pure-green {
+      background: rgba(8, 167, 0, 0.16);
+      color: #08A700;
+      border: 1px solid rgba(8, 167, 0, 0.4);
+    }
+    .badge-light-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .badge-medium-blue {
+      background: rgba(63, 72, 204, 0.16);
+      color: #3f48cc;
+      border: 1px solid rgba(63, 72, 204, 0.4);
+    }
+
     /* —— 介绍列表 —— */
     .intro-list {
       list-style: none;
@@ -547,15 +578,15 @@
     /* 并排图片容器 */
     .img-row {
       display: grid;
-      grid-template-columns: 1fr 1fr; /* 一行均分两列 */
-      gap: 12px;                      /* 两张图之间的间距 */
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       margin: 8px 0;
     }
 
     .img-row img {
-      width: 100%;                    /* 自动填满各自列宽，不会超出屏幕 */
-      height: auto;                   /* 高度按比例自动缩放 */
-      border: 1px solid var(--bd);    /* 加上和你网页统一的边框 */
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--bd);
       display: block;
     }
 
@@ -573,8 +604,6 @@
       display: block;
       margin-top: 6px;
     }
-
-
   </style>
 </head>
 <body>
@@ -671,8 +700,9 @@
           </div>
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/homeworktool/releases" target="_blank" rel="noopener">下载</a>
-             <a class="btn btn-ghost" href="https://hfyzdns.cn//sandbox/s/wanseitool" target="_blank" rel="noopener">国内下载(推荐)</a>
-            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/homeworktool" target="_blank" rel="noopener">源码</a>
+             <a class="btn btn-ghost" href="https://hfyzdns.cn//sandbox/s/wanseitool" target="_blank" rel="noopener">国内下载(社团)</a>
+             <a class="btn btn-ghost" href="https://wwbid.lanzouu.com/b00jfrkg8h" target="_blank" rel="noopener">国内下载(蓝奏云,密码1234)<span class="badge badge-pure-orange-red">推荐</span></a>
+            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/homeworktool" target="_blank" rel="noopener">源代码</a>
           </div>
         </article>
 
@@ -687,7 +717,7 @@
          
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/CharacterPlatform/releases" target="_blank" rel="noopener">下载</a>
-            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/CharacterPlatform" target="_blank" rel="noopener">源码</a>
+            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/CharacterPlatform" target="_blank" rel="noopener">源代码</a>
           </div>
         </article>
 
@@ -702,7 +732,7 @@
           <img src="mclangtool/主窗口.png" alt="主窗口" class="single-img">
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/MCLangTool/releases/" target="_blank" rel="noopener">下载</a>
-            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/MCLangTool" target="_blank" rel="noopener">源码</a>
+            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/MCLangTool" target="_blank" rel="noopener">源代码</a>
           </div>
         </article>
 
@@ -714,7 +744,7 @@
           <p>ModelBench配套辅助工具.因MI社区迎来HCl剧变,现已不再更新.</p>
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/modelbench-tools/releases/" target="_blank" rel="noopener">下载</a>
-            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/modelbench-tools" target="_blank" rel="noopener">源码</a>
+            <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/modelbench-tools" target="_blank" rel="noopener">源代码</a>
           </div>
         </article>
 
@@ -729,7 +759,7 @@
         <article class="tool">
           <h3>
             laotaoui
-            <span class="badge badge-red">UI 框架</span>
+            <span class="badge badge-red">UI框架</span>
           </h3>
           <p>基于tkinter的简易UI框架,Windows10原生控件扁平风格,但同时支持深色和浅色模式.
             <br>
@@ -751,12 +781,13 @@
           YSM 模型
           <span class="badge badge-cyan">全新素体!</span>       
         </div>
-        <p class="card-meta" style="margin-bottom:4px;">想看的可以进群里.</p>
+        <p class="card-meta" style="margin-bottom:4px;">想要的可以进群里.</p>
 
         <ul class="sub-list">
           <li class="sub-item">
             <div class="name">狗狗娘</div>
             <div class="hint">小狗狗......</div>
+     
           </li>
         
        

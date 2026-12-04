@@ -34,7 +34,7 @@
     }
 
     .wrap {
-      max-width: 820px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
@@ -108,7 +108,7 @@
       white-space: nowrap;
     }
 
-    /* 原有配色 */
+    /* 原有 5 种 */
     .badge-blue {
       background: rgba(0, 120, 215, 0.22);
       color: #4CC2FF;
@@ -135,7 +135,7 @@
       border: 1px solid var(--bd);
     }
 
-    /* 新增配色 */
+    /* 原扩展配色（全部保留） */
     .badge-orange {
       background: rgba(255, 140, 0, 0.15);
       color: #FFA500;
@@ -206,6 +206,33 @@
       color: #9CA3AF;
       border: 1px solid rgba(156, 163, 175, 0.35);
     }
+
+    /* 新增较纯色徽章（命名统一为 badge-xxx） */
+    .badge-pure-red {
+      background: rgba(236, 28, 36, 0.16);
+      color: #ec1c24;
+      border: 1px solid rgba(236, 28, 36, 0.4);
+    }
+    .badge-pure-orange-red {
+      background: rgba(255, 127, 39, 0.16);
+      color: #ff7f27;
+      border: 1px solid rgba(255, 127, 39, 0.4);
+    }
+    .badge-pure-green {
+      background: rgba(8, 167, 0, 0.16);
+      color: #08A700;
+      border: 1px solid rgba(8, 167, 0, 0.4);
+    }
+    .badge-light-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .badge-medium-blue {
+      background: rgba(63, 72, 204, 0.16);
+      color: #3f48cc;
+      border: 1px solid rgba(63, 72, 204, 0.4);
+    }
   </style>
 </head>
 <body>
@@ -213,12 +240,12 @@
   <div class="wrap">
     <div class="section-head">
       <span class="bar"></span>
-      <h1>徽章配色总览 (共 19 种)</h1>
+      <h1>徽章配色总览 (共 24 种)</h1>
     </div>
-    <p class="section-sub">包含原有 5 种基础配色与新增 14 种扩展配色，基于深色背景 (#2B2B2B) 实机效果展示。</p>
+    <p class="section-sub">原有 5 种 + 原扩展 14 种 + 新增较纯色 5 种。命名全部统一为 .badge-xxx。基于深色背景 (#2B2B2B) 实机效果展示。</p>
 
     <div class="badge-grid">
-      <!-- 原有配色 -->
+      <!-- 原有 5 种 -->
       <div class="badge-card">
         <div class="badge-info">
           <span class="badge-name">标准蓝 (原有)</span>
@@ -259,7 +286,7 @@
         <span class="badge badge-muted">主推工具!</span>
       </div>
 
-      <!-- 新增配色 -->
+      <!-- 原扩展 -->
       <div class="badge-card">
         <div class="badge-info">
           <span class="badge-name">橙色</span>
@@ -370,6 +397,47 @@
           <span class="badge-class">.badge-gray</span>
         </div>
         <span class="badge badge-gray">主推工具!</span>
+      </div>
+
+      <!-- 新增较纯色 -->
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">纯红色</span>
+          <span class="badge-class">.badge-pure-red</span>
+        </div>
+        <span class="badge badge-pure-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">纯橙红色</span>
+          <span class="badge-class">.badge-pure-orange-red</span>
+        </div>
+        <span class="badge badge-pure-orange-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">纯绿色</span>
+          <span class="badge-class">.badge-pure-green</span>
+        </div>
+        <span class="badge badge-pure-green">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">浅蓝色</span>
+          <span class="badge-class">.badge-light-blue</span>
+        </div>
+        <span class="badge badge-light-blue">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">中等蓝色</span>
+          <span class="badge-class">.badge-medium-blue</span>
+        </div>
+        <span class="badge badge-medium-blue">主推工具!</span>
       </div>
     </div>
   </div>
