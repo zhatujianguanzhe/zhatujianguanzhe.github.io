@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>徽章配色预览 - laotaoui</title>
+  <style>
+    /* —— 继承自 laotaoui / Theme.cs 深色配色 —— */
+    :root {
+      --window-bg: #202020;
+      --widget-bg: #2B2B2B;
+      --text-bg: #363636;
+      --text-fg: #F1F1F1;
+      --secondary: #9B9B9B;
+      --bd: #535353;
+      --highlight: #0078D7;
+      --green: #06B025;
+      --yellow: #FFCC00;
+      --radius: 0;
+      --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+              "Noto Sans SC", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--window-bg);
+      color: var(--text-fg);
+      line-height: 1.6;
+      padding: 40px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-head h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .section-head .bar {
+      width: 3px;
+      height: 18px;
+      background: var(--highlight);
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+
+    /* —— 展示网格 —— */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .badge-card {
+      background: var(--widget-bg);
+      border: 1px solid var(--bd);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s;
+    }
+    .badge-card:hover {
+      border-color: var(--highlight);
+    }
+
+    .badge-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .badge-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-fg);
+    }
+    .badge-class {
+      font-size: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      color: var(--secondary);
+    }
+
+    /* —— 基础徽章样式 —— */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 0;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* 原有配色 */
+    .badge-blue {
+      background: rgba(0, 120, 215, 0.22);
+      color: #4CC2FF;
+      border: 1px solid rgba(0, 120, 215, 0.4);
+    }
+    .badge-green {
+      background: rgba(6, 176, 37, 0.18);
+      color: #4ADE80;
+      border: 1px solid rgba(6, 176, 37, 0.35);
+    }
+    .badge-purple {
+      background: rgba(255, 64, 190, 0.16);
+      color: #FF5CCF;
+      border: 1px solid rgba(255, 64, 190, 0.8);
+    }
+    .badge-yellow {
+      background: rgba(255, 204, 0, 0.15);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 204, 0, 0.35);
+    }
+    .badge-muted {
+      background: var(--text-bg);
+      color: var(--secondary);
+      border: 1px solid var(--bd);
+    }
+
+    /* 新增配色 */
+    .badge-orange {
+      background: rgba(255, 140, 0, 0.15);
+      color: #FFA500;
+      border: 1px solid rgba(255, 140, 0, 0.35);
+    }
+    .badge-orange-red {
+      background: rgba(255, 80, 0, 0.15);
+      color: #FF6B33;
+      border: 1px solid rgba(255, 80, 0, 0.35);
+    }
+    .badge-dark-yellow {
+      background: rgba(204, 153, 0, 0.15);
+      color: #E5C158;
+      border: 1px solid rgba(204, 153, 0, 0.35);
+    }
+    .badge-violet {
+      background: rgba(147, 51, 234, 0.15);
+      color: #C084FC;
+      border: 1px solid rgba(147, 51, 234, 0.35);
+    }
+    .badge-deep-blue {
+      background: rgba(30, 64, 175, 0.18);
+      color: #60A5FA;
+      border: 1px solid rgba(30, 64, 175, 0.35);
+    }
+    .badge-red {
+      background: rgba(255, 40, 40, 0.15);
+      color: #FF5555;
+      border: 1px solid rgba(255, 40, 40, 0.35);
+    }
+    .badge-deep-red {
+      background: rgba(185, 28, 28, 0.18);
+      color: #F87171;
+      border: 1px solid rgba(185, 28, 28, 0.35);
+    }
+    .badge-bright-red {
+      background: rgba(255, 0, 85, 0.15);
+      color: #FF4D79;
+      border: 1px solid rgba(255, 0, 85, 0.35);
+    }
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      color: #22D3EE;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+    .badge-teal {
+      background: rgba(20, 184, 166, 0.15);
+      color: #2DD4BF;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+    }
+    .badge-lime {
+      background: rgba(132, 204, 22, 0.15);
+      color: #A3E635;
+      border: 1px solid rgba(132, 204, 22, 0.35);
+    }
+    .badge-pink {
+      background: rgba(236, 72, 153, 0.15);
+      color: #F472B6;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+    }
+    .badge-sky-blue {
+      background: rgba(14, 165, 233, 0.15);
+      color: #38BDF8;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+    .badge-gray {
+      background: rgba(156, 163, 175, 0.15);
+      color: #9CA3AF;
+      border: 1px solid rgba(156, 163, 175, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="section-head">
+      <span class="bar"></span>
+      <h1>徽章配色总览 (共 19 种)</h1>
+    </div>
+    <p class="section-sub">包含原有 5 种基础配色与新增 14 种扩展配色，基于深色背景 (#2B2B2B) 实机效果展示。</p>
+
+    <div class="badge-grid">
+      <!-- 原有配色 -->
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">标准蓝 (原有)</span>
+          <span class="badge-class">.badge-blue</span>
+        </div>
+        <span class="badge badge-blue">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">标准绿 (原有)</span>
+          <span class="badge-class">.badge-green</span>
+        </div>
+        <span class="badge badge-green">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">洋红紫 (原有)</span>
+          <span class="badge-class">.badge-purple</span>
+        </div>
+        <span class="badge badge-purple">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">黄色 (原有)</span>
+          <span class="badge-class">.badge-yellow</span>
+        </div>
+        <span class="badge badge-yellow">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">暗灰 (原有)</span>
+          <span class="badge-class">.badge-muted</span>
+        </div>
+        <span class="badge badge-muted">主推工具!</span>
+      </div>
+
+      <!-- 新增配色 -->
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">橙色</span>
+          <span class="badge-class">.badge-orange</span>
+        </div>
+        <span class="badge badge-orange">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">橙红色</span>
+          <span class="badge-class">.badge-orange-red</span>
+        </div>
+        <span class="badge badge-orange-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">深黄色</span>
+          <span class="badge-class">.badge-dark-yellow</span>
+        </div>
+        <span class="badge badge-dark-yellow">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">紫色</span>
+          <span class="badge-class">.badge-violet</span>
+        </div>
+        <span class="badge badge-violet">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">深蓝色</span>
+          <span class="badge-class">.badge-deep-blue</span>
+        </div>
+        <span class="badge badge-deep-blue">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">红色</span>
+          <span class="badge-class">.badge-red</span>
+        </div>
+        <span class="badge badge-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">深红色</span>
+          <span class="badge-class">.badge-deep-red</span>
+        </div>
+        <span class="badge badge-deep-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">亮红色</span>
+          <span class="badge-class">.badge-bright-red</span>
+        </div>
+        <span class="badge badge-bright-red">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">青色</span>
+          <span class="badge-class">.badge-cyan</span>
+        </div>
+        <span class="badge badge-cyan">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">青绿色</span>
+          <span class="badge-class">.badge-teal</span>
+        </div>
+        <span class="badge badge-teal">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">黄绿色</span>
+          <span class="badge-class">.badge-lime</span>
+        </div>
+        <span class="badge badge-lime">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">粉色</span>
+          <span class="badge-class">.badge-pink</span>
+        </div>
+        <span class="badge badge-pink">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">天蓝色</span>
+          <span class="badge-class">.badge-sky-blue</span>
+        </div>
+        <span class="badge badge-sky-blue">主推工具!</span>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-info">
+          <span class="badge-name">灰色</span>
+          <span class="badge-class">.badge-gray</span>
+        </div>
+        <span class="badge badge-gray">主推工具!</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -544,6 +544,37 @@
     }
     footer a { color: var(--secondary); }
     footer a:hover { color: var(--link); }
+    /* 并排图片容器 */
+    .img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* 一行均分两列 */
+      gap: 12px;                      /* 两张图之间的间距 */
+      margin: 8px 0;
+    }
+
+    .img-row img {
+      width: 100%;                    /* 自动填满各自列宽，不会超出屏幕 */
+      height: auto;                   /* 高度按比例自动缩放 */
+      border: 1px solid var(--bd);    /* 加上和你网页统一的边框 */
+      display: block;
+    }
+
+    .tool .single-img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--bd);
+      display: block;
+      margin-top: 6px;
+    }
+    .single-img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--bd);
+      display: block;
+      margin-top: 6px;
+    }
+
+
   </style>
 </head>
 <body>
@@ -563,7 +594,7 @@
   <main class="wrap">
 
     <section class="hero">
-      <div class="hero-kicker">基于laotaoui</div>
+      <div class="hero-kicker">万岁老桃</div>
       <h1>炸图监管者</h1>
       <p class="aka">
         <span>老桃</span>
@@ -629,7 +660,15 @@
             作业布置与展示工具
             <span class="badge badge-purple">主推工具!</span>
           </h3>
-          <p>无需手写,只需操作大屏即可完成作业布置与展示,还能让全班人都看清楚.
+          <p>无需手写,只需操作大屏即可完成作业布置与展示,还能回溯历史纪录,让全班人都看清楚.</p>
+          <div class="img-row">
+            <img src="homeworktool/主窗口.png" alt="主窗口">
+            <img src="homeworktool/历史记录窗口.png" alt="历史记录窗口">
+          </div>
+          <div class="img-row">
+            <img src="homeworktool/设置窗口.png" alt="设置窗口">
+            <img src="homeworktool/命令行模式.png" alt="命令行模式">
+          </div>
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/homeworktool/releases" target="_blank" rel="noopener">下载</a>
              <a class="btn btn-ghost" href="https://hfyzdns.cn//sandbox/s/wanseitool" target="_blank" rel="noopener">国内下载(推荐)</a>
@@ -643,6 +682,9 @@
             <span class="badge badge-green">免费</span>
           </h3>
           <p>类似于"字符映射表",低仿HighLogicFontCreator,但是只能看不能编辑.</p>
+       
+          <img src="characterplatform/主窗口.png" alt="主窗口" class="single-img">
+         
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/CharacterPlatform/releases" target="_blank" rel="noopener">下载</a>
             <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/CharacterPlatform" target="_blank" rel="noopener">源码</a>
@@ -654,7 +696,8 @@
             Minecraft多语言编辑器
             <span class="badge badge-green">免费</span>
           </h3>
-          <p>Minecraft Java基岩双版本语言文件快捷编辑器.</p>
+          <p>Minecraft Java基岩双版本语言文件快捷编辑器.使用老桃首创「树状图+文本框」双工作区设计,让编辑与预览融为一体.</p>
+          <img src="mclangtool/主窗口.png" alt="主窗口" class="single-img">
           <div class="actions">
             <a class="btn btn-accent" href="https://github.com/zhatujianguanzhe/MCLangTool/releases/" target="_blank" rel="noopener">下载</a>
             <a class="btn btn-ghost" href="https://github.com/zhatujianguanzhe/MCLangTool" target="_blank" rel="noopener">源码</a>
@@ -704,14 +747,17 @@
       <div class="card">
         <div class="card-title">
           YSM 模型
-          <span class="badge badge-blue">群内预览</span>
+          <span class="badge badge-cyan">全新素体!</span>       
         </div>
-        <div class="card-desc">狗狗娘</div>
-        <p class="card-meta">
-          还没公开发布,想看的可以进群.
-          <br>
-          YSM技术问题进群即可,能给的资源都会给.
-        </p>
+        <p class="card-meta" style="margin-bottom:4px;">想看的可以进群里.</p>
+
+        <ul class="sub-list">
+          <li class="sub-item">
+            <div class="name">狗狗娘</div>
+            <div class="hint">小狗狗......</div>
+          </li>
+        
+       
       </div>
 
       <div class="card">
